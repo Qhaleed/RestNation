@@ -1,0 +1,7 @@
+{
+  "/v3.1": {
+    "target": "https://restcountries.com",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

@@ -1,0 +1,49 @@
+<div [class]="isMinimized ? 'sidebar-container minimized' : 'sidebar-container'" class="hidden
+ bg-white text-black md:block h-auto m-5 b
+  rounded-2xl fixed z-10 p-10">
+
+  <!-- Minimize/Maximize Button -->
+  <button 
+    (click)="toggleMinimize()" 
+    class="minimize-btn"
+    [attr.aria-label]="isMinimized ? 'Expand sidebar' : 'Minimize sidebar'"
+    type="button">
+    @if (!isMinimized) {
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    }
+    @if (isMinimized) {
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h18M3 6h18M3 18h18"/>
+      </svg>
+    }
+  </button>
+
+  <nav class="text-sm w-fit text-gray-300  min-h-screen pt-20" [class.hidden]="isMinimized">
+
+    <h1 class="text-2xl max-w-50 capitalize">Look up your favorite country</h1>
+    <hr class="mb-10 max-w-50">
+
+
+    <ul class="flex flex-col">
+
+
+ <form (submit)="onSubmit($event)">
+      <div class="card__form">
+
+      <input placeholder="Country..." type="text" name="country" class="input" [(ngModel)]="country" aria-label="Country" required>
+          <app-country-display />
+          <!-- <input placeholder="Country" type="text" name="country"  /> -->
+          <!-- <app-search-button ></app-search-button> -->
+          <button class="sign-up hover:cursor-pointer" type="submit">look up!</button>
+        </div>
+  </form>
+
+
+
+
+
+    </ul>
+  </nav>
+</div>

@@ -1,0 +1,32 @@
+<div class="my-10">
+
+@if (country) {
+  <div class="country-info">
+    <img [src]="country.flags.png" [alt]="country.name.common + ' flag'" class="country-flag">
+    <h2>{{ country.name.common }}</h2>
+    <p><strong>Official Name:</strong> {{ country.name.official }}</p>
+    <p><strong>Region:</strong> {{ country.region }}</p>
+    <p><strong>Subregion:</strong> {{ country.subregion }}</p>
+    <p><strong>Capital:</strong> {{ country.capital?.join(', ') }}</p>
+    <p><strong>Population:</strong> {{ country.population | number }}</p>
+    <p><strong>Area:</strong> {{ country.area | number }} km²</p>
+   <!-- <p><strong>Languages:</strong> {{ country.languages | keyvalue | map: 'value' }}</p> -->
+  </div>
+}
+
+@else {
+  <div class="country-info">
+    <!-- <p><img src="" alt=""></p> -->
+    <h2>Country: </h2>
+    <p><strong>Official Name:</strong> </p>
+    <p><strong>Region:</strong> </p>
+    <p><strong>Subregion:</strong></p>
+    <p><strong>Capital:</strong> </p>
+    <p><strong>Population:</strong></p>
+    <p><strong>Area:</strong> km²</p>
+   <!-- <p><strong>Languages:</strong> {{ country.languages | keyvalue | map: 'value' }}</p> -->
+  </div>
+}
+
+
+</div>
