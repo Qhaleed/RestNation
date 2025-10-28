@@ -26,9 +26,8 @@ export class SideBar {
     console.log("ON SUBMIT")
     console.log("Country:", this.country)
     event.preventDefault();
-
     try {
-      const response = await fetch(`/v3.1/name/${this.country}`, {
+      const response = await fetch(`http://127.0.0.1:8000/country/?country=${this.country}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -41,6 +40,7 @@ export class SideBar {
 
       const data = await response.json();
       console.log('Server response:', data);
+
       this.countryService.setCountryData(data[0]); // Pass first result
     } catch (err) {
       console.error('Error submitting form:', err);

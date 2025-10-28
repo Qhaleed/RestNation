@@ -8,7 +8,7 @@ import { CountryService } from '../../services/country';
   templateUrl: './country-display.html',
   styleUrl: './country-display.css'
 })
-export class CountryDisplay {
+export class CountryDisplay implements OnInit {
   country: any = null;
 
   constructor(private countryService: CountryService) { }

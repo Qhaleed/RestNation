@@ -138,7 +138,7 @@
   color: #111;
 }
 
-.card__form button {
+/* .card__form button {
   border: 0;
   background: linear-gradient(90deg, rgba(17,24,39,1), rgba(34,40,49,1));
   color: #fff;
@@ -146,7 +146,7 @@
   border-radius: 14px;
   font-weight: 700;
   box-shadow: 0 6px 14px rgba(12,12,12,0.18);
-}
+} */
 
 .sign-up:hover {
   opacity: 0.8;
@@ -303,6 +303,78 @@
 
   100% {
     border-right: 1px solid transparent;
+  }
+}
+
+/* Responsive adjustments: make the sidebar less wide on smaller desktop screens
+   and collapse content on narrow viewports so it doesn't dominate the layout. */
+
+/* Base width for large screens */
+.sidebar-container {
+  width: 360px;
+  box-sizing: border-box;
+}
+
+/* Slightly smaller laptop screens */
+@media (max-width: 1400px) {
+  .sidebar-container {
+    width: 300px;
+    padding: 1.25rem !important;
+    margin: 1rem !important;
+  }
+
+  .input {
+    max-width: 180px;
+  }
+}
+
+/* Smaller desktops / large tablets */
+@media (max-width: 1100px) {
+  .sidebar-container {
+    width: 240px;
+    padding: 1rem !important;
+    margin: 0.75rem !important;
+  }
+
+  .input {
+    max-width: 140px;
+    height: 40px;
+  }
+
+  .card {
+    width: 220px;
+    height: auto;
+  }
+}
+
+/* Narrow screens: collapse to icon-only style and hide verbose nav content */
+@media (max-width: 900px) {
+  .sidebar-container {
+    width: 80px;
+    padding: 0.5rem !important;
+    margin: 0.5rem !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,0.95) !important;
+  }
+
+  /* Hide the main nav content to free space; user can toggle to expand */
+  .sidebar-container nav,
+  .sidebar-container nav * {
+    display: none !important;
+  }
+
+  /* Keep minimize button visible and reposition for small layout */
+  .minimize-btn {
+    top: 0.5rem !important;
+    right: 0.5rem !important;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* When minimized explicitly, preserve the small visual style */
+  .sidebar-container.minimized {
+    width: 64px !important;
+    padding: 0.5rem !important;
   }
 }
 

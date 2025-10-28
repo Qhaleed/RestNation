@@ -1,10 +1,10 @@
 <div [class]="isMinimized ? 'sidebar-container minimized' : 'sidebar-container'" class="hidden
- bg-white text-black md:block h-auto m-5 b
+ bg-white text-black md:block h-screen m-5
   rounded-2xl fixed z-10 p-10">
 
   <!-- Minimize/Maximize Button -->
-  <button 
-    (click)="toggleMinimize()" 
+  <button
+    (click)="toggleMinimize()"
     class="minimize-btn"
     [attr.aria-label]="isMinimized ? 'Expand sidebar' : 'Minimize sidebar'"
     type="button">
@@ -29,16 +29,13 @@
     <ul class="flex flex-col">
 
 
- <form (submit)="onSubmit($event)">
-      <div class="card__form">
-
-      <input placeholder="Country..." type="text" name="country" class="input" [(ngModel)]="country" aria-label="Country" required>
+<form (submit)="onSubmit($event)" (keydown.enter)="onSubmit($event)">
+   <div class="">
+   <input placeholder="Country..." type="text" name="country" class="input" [(ngModel)]="country" aria-label="Country" required>
           <app-country-display />
-          <!-- <input placeholder="Country" type="text" name="country"  /> -->
-          <!-- <app-search-button ></app-search-button> -->
-          <button class="sign-up hover:cursor-pointer" type="submit">look up!</button>
+          <button class="hover:cursor-pointer bg-black text-white px-5 py-2 rounded-2xl" type="submit">look up!</button>
         </div>
-  </form>
+</form>
 
 
 

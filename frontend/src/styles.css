@@ -1,5 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
-* {
+
+/* Set a sensible default text color on the body instead of using the universal selector.
+   Using the universal selector (*) forces every element and can unintentionally override
+   utility classes from Tailwind and component styles. */
+body {
   color: black;
 }
