@@ -9,5 +9,4 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 // Sample route
-Route::get('/items', 'ItemController@index');
-?>
+
